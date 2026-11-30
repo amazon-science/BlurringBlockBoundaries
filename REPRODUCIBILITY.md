@@ -28,7 +28,9 @@ so a transformers upgrade is the change most likely to need code changes.
 Download a revision and point `model_args.model_name` at it:
 
 ```bash
-hf download inclusionAI/LLaDA2.1-mini --revision 20e64e2ad21644d0e5248586ed9c942cdd45de0f --local-dir models/llada_mini
+hf download inclusionAI/LLaDA2.1-mini \
+  --revision 20e64e2ad21644d0e5248586ed9c942cdd45de0f \
+  --local-dir models/llada_mini
 ```
 
 ## Datasets

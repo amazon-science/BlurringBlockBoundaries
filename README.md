@@ -32,7 +32,8 @@ this order, so the pinned transformers commit is the one installed:
 ```bash
 pip install -r requirements.txt
 pip install "vllm==0.19.1" "torch==2.10.0" "protobuf<6"
-pip install "transformers @ git+https://github.com/huggingface/transformers.git@a8609bed2ad1593e7d756006525a10053d4d5bc6"
+REV=a8609bed2ad1593e7d756006525a10053d4d5bc6
+pip install "transformers @ git+https://github.com/huggingface/transformers.git@$REV"
 pip install --no-deps -e .
 python -c "import nltk; nltk.download('punkt_tab'); nltk.download('punkt')"
 ```
@@ -53,9 +54,15 @@ Scoring the code benchmarks executes model-written code. Run it in an isolated e
 ## Main table
 
 ```bash
-for arm in gemma_base gemma_b3 llada_flash_base llada_flash_b3 llada_mini_base llada_mini_b3; do
-  for task in gsm8k_cot math500 aime26 omni_math gpqa_diamond ifeval humaneval_plus mbpp_plus bbeh livecodebench; do
-    python -m b3.eval.run --config configs/$arm.yaml --task $task --output_dir runs/$arm/$task
+arms="gemma_base gemma_b3
+      llada_flash_base llada_flash_b3
+      llada_mini_base llada_mini_b3"
+tasks="gsm8k_cot math500 aime26 omni_math gpqa_diamond
+       ifeval humaneval_plus mbpp_plus bbeh livecodebench"
+for arm in $arms; do
+  for task in $tasks; do
+    python -m b3.eval.run --config configs/$arm.yaml --task $task \
+      --output_dir runs/$arm/$task
   done
 done
 python -m b3.eval.summarize --runs runs
@@ -96,8 +103,10 @@ This code is being released solely for academic and scientific reproducibility p
 
 ```bibtex
 @misc{mann2026blurring,
-  title  = {Blurring the Block Boundaries: Overlapping Block Denoising for Efficient Diffusion Language Models},
-  author = {Mann, Amir and Fhima, Jonathan and Brody, Shaked and Avitan, Or and Zamir, Asif and Tsiper, Shahar and Nayman, Niv},
+  title  = {Blurring the Block Boundaries: Overlapping Block Denoising
+            for Efficient Diffusion Language Models},
+  author = {Mann, Amir and Fhima, Jonathan and Brody, Shaked and Avitan, Or
+            and Zamir, Asif and Tsiper, Shahar and Nayman, Niv},
   year   = {2026},
   eprint = {2611.14387},
   archivePrefix = {arXiv},
