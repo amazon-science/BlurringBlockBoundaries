@@ -54,15 +54,9 @@ Scoring the code benchmarks executes model-written code. Run it in an isolated e
 ## Main table
 
 ```bash
-arms="gemma_base gemma_b3
-      llada_flash_base llada_flash_b3
-      llada_mini_base llada_mini_b3"
-tasks="gsm8k_cot math500 aime26 omni_math gpqa_diamond
-       ifeval humaneval_plus mbpp_plus bbeh livecodebench"
-for arm in $arms; do
-  for task in $tasks; do
-    python -m b3.eval.run --config configs/$arm.yaml --task $task \
-      --output_dir runs/$arm/$task
+for arm in gemma_base gemma_b3 llada_flash_base llada_flash_b3 llada_mini_base llada_mini_b3; do
+  for task in gsm8k_cot math500 aime26 omni_math gpqa_diamond ifeval humaneval_plus mbpp_plus bbeh livecodebench; do
+    python -m b3.eval.run --config configs/$arm.yaml --task $task --output_dir runs/$arm/$task
   done
 done
 python -m b3.eval.summarize --runs runs
