@@ -1,0 +1,18 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "b3"
+version = "0.1.0"
+requires-python = ">=3.10"
+license = "CC-BY-NC-4.0"
+
+[tool.setuptools.packages.find]
+include = ["b3*"]
+
+[tool.setuptools.package-data]
+"b3.eval.tasks" = ["*.yaml", "_bbeh_template_yaml"]

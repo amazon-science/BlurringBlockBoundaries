@@ -1,0 +1,6 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+
+include: _bbeh_template_yaml
+task: bbeh_disambiguation_qa
+process_docs: !function bbeh_utils.filter_disambiguation_qa

@@ -1,0 +1,19 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+
+model: gemma
+model_args:
+  model_name: google/diffusiongemma-26B-A4B-it
+  canvas_length: 256
+  max_denoising_steps: 48
+  t_min: 0.4
+  t_max: 0.8
+  entropy_bound: 0.1
+  confidence_threshold: 0.005
+  stability_threshold: 1
+  enable_thinking: true
+  b3: false
+eval_args:
+  max_new_tokens: 32768
+  num_instances: 4
+  gpus_per_instance: 2

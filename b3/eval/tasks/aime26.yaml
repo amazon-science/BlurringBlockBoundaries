@@ -1,0 +1,26 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0 AND MIT
+# Derived from EleutherAI/lm-evaluation-harness (MIT); modified. See THIRD_PARTY_NOTICES.md.
+task: aime26
+dataset_path: math-ai/aime26
+output_type: generate_until
+training_split: test
+fewshot_split: test
+test_split: test
+doc_to_text: "Problem:\n{{problem}}\n\nSolve step by step and put your final answer (a nonnegative integer 0-999) inside \\boxed{}.\n\nSolution:"
+doc_to_target: "{{answer}}"
+process_results: !function utils.process_results_aime
+metric_list:
+  - metric: exact_match
+    aggregation: mean
+    higher_is_better: true
+generation_kwargs:
+  until:
+    - "Problem:"
+    - "</s>"
+    - "<|im_end|>"
+    - "<|eot_id|>"
+repeats: 1
+num_fewshot: 0
+metadata:
+  version: 1.0

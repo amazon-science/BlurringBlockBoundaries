@@ -1,0 +1,6 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+
+_base: ../llada_mini_b3.yaml
+model_args:
+  threshold: 0.85

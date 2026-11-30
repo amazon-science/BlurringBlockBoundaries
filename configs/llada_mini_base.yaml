@@ -1,0 +1,19 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+
+model: llada
+model_args:
+  model_name: inclusionAI/LLaDA2.1-mini
+  block_length: 64
+  threshold: 0.7
+  editing_threshold: 0.5
+  max_post_steps: 16
+  temperature: 0.0
+  eos_early_stop: true
+  gen_length_cap: 16384
+  fused_moe: true
+  b3: false
+eval_args:
+  max_new_tokens: 16384
+  num_instances: 8
+  gpus_per_instance: 1

@@ -1,0 +1,8 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+
+accelerate
+pyyaml
+lm-eval[math,ifeval]==0.4.12
+math_verify[antlr4_11_0]==0.9.0
+evalplus==0.3.1

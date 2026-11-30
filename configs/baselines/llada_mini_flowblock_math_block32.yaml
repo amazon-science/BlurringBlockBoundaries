@@ -1,0 +1,12 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+
+_base: ../llada_mini_base.yaml
+model_args:
+  block_length: 32
+  threshold: 0.5
+  editing_threshold: 0.0
+  baseline: flowblock
+  baseline_args:
+    window: 2
+    spawn_threshold: 0.6

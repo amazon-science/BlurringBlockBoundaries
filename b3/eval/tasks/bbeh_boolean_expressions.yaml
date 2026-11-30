@@ -1,0 +1,6 @@
+# Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+# SPDX-License-Identifier: CC-BY-NC-4.0
+
+include: _bbeh_template_yaml
+task: bbeh_boolean_expressions
+process_docs: !function bbeh_utils.filter_boolean_expressions
